@@ -122,6 +122,16 @@ p{margin:0;text-wrap:pretty;}
 .sec--escura .foto[data-estado="espaco"]::before{border-color:var(--oliva-clara);}
 .sec--escura .foto[data-estado="espaco"]::after{color:var(--oliva-clara);}
 
+/* ---------- enquadramento de cada fotografia ----------
+   Onde fica o motivo quando a fotografia é cortada (horizontal vertical).
+   Se trocares um ficheiro por outra fotografia, ajusta aqui a linha correspondente. */
+.foto--topo img{object-position:50% 38%;}
+.foto--faixa img{object-position:68% 69%;}
+.foto--correio img{object-position:50% 82%;}
+@media(min-width:600px){.foto--correio img{object-position:50% 62%;}}
+@media(min-width:960px){.foto--correio img{object-position:50% 90%;}}
+[data-foto="casa-brasa"] img{object-position:50% 42%;}
+
 /* ---------- topo ---------- */
 .topo{display:grid;border-bottom:1px solid var(--linha);}
 .topo__texto{padding:52px var(--gut) 64px;}
@@ -129,9 +139,9 @@ p{margin:0;text-wrap:pretty;}
 .topo__logo img{display:block;width:100%;height:auto;}
 .lead{font-size:17px;max-width:620px;margin:36px auto 0;}
 .topo .btns{margin-top:36px;justify-content:center;}
-.foto--topo{order:-1;aspect-ratio:4/3;}
+.foto--topo{order:-1;aspect-ratio:5/4;}
 @media(min-width:720px){
-  .foto--topo{aspect-ratio:16/9;}
+  .foto--topo{aspect-ratio:3/2;}
   .lead{font-size:19px;text-align:center;}
 }
 @media(min-width:960px){
@@ -182,8 +192,8 @@ p{margin:0;text-wrap:pretty;}
 .cta{margin-top:40px;display:flex;gap:14px 22px;flex-wrap:wrap;align-items:center;}
 .cta .btns{flex:none;}
 .cta span{font-size:13px;color:var(--mudo);flex:1 1 320px;max-width:470px;line-height:1.6;}
-.foto--cofres{margin-top:var(--sec);aspect-ratio:4/3;}
-@media(min-width:720px){.foto--cofres{aspect-ratio:21/9;max-height:640px;width:100%;}}
+.foto--faixa{margin-top:var(--sec);aspect-ratio:4/3;}
+@media(min-width:720px){.foto--faixa{aspect-ratio:21/9;max-height:640px;width:100%;}}
 
 /* ---------- correio: faixa carvão ---------- */
 .sec--escura{background:var(--carvao);color:var(--marfim);border-bottom:0;}
@@ -192,7 +202,8 @@ p{margin:0;text-wrap:pretty;}
 .correio{display:grid;gap:48px;}
 .correio .head{margin-bottom:44px;}
 .quote{font-size:clamp(20px,2.5vw,27px);font-weight:300;line-height:1.5;max-width:780px;border-left:3px solid var(--burgundy);padding-left:26px;}
-.foto--correio{aspect-ratio:4/3;}
+.foto--correio{aspect-ratio:1/1;}
+@media(min-width:600px){.foto--correio{aspect-ratio:4/3;}}
 @media(min-width:960px){
   .correio{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(48px,6vw,96px);align-items:center;}
   .foto--correio{aspect-ratio:4/5;}

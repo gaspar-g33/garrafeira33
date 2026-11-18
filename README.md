@@ -37,7 +37,7 @@ sem estragar as outras.
 ## Pôr fotografias
 
 Copiar para `site/fotos/` com estes nomes exatos (JPG, minúsculas, lado maior até 2400 px):
-`topo.jpg`, `cofres.jpg`, `correio.jpg`, `casa-brasa.jpg`, `casa-animal.jpg`, `casa-garrafeira.jpg`.
+`topo.jpg`, `jantar.jpg`, `correio.jpg`, `casa-brasa.jpg`, `casa-animal.jpg`, `casa-garrafeira.jpg`.
 Aparecem sozinhas; enquanto faltarem, o espaço fecha-se no site publicado.
 Para ver os espaços por preencher: abrir a página com `?fotos=1` no fim do endereço.
 

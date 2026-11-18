@@ -4,15 +4,16 @@ FOTOGRAFIAS DO SITE
 Basta pôr nesta pasta um ficheiro com o nome certo e publicar: a fotografia
 aparece sozinha no sítio dela. Não é preciso mexer no index.html.
 
-  topo.jpg             Topo da página. A primeira coisa que se vê.
-                       No computador é cortada ao alto, no telemóvel ao baixo:
-                       o motivo principal deve estar ao centro.
-  cofres.jpg           Os cofres. Faixa larga a fechar a secção do clube.
+  topo.jpg             Topo da página. A primeira coisa que se vê. Ao alto.
+  jantar.jpg           Faixa larga a fechar a secção do clube: um jantar vínico.
                        Ao baixo, bem larga (corta-se em 21:9).
-  correio.jpg          Secção do Correio da Garrafeira. Ao alto (4:5).
+  correio.jpg          Secção do Correio da Garrafeira. Ao alto.
   casa-brasa.jpg       A casa · 01 A brasa. Ao alto (4:5).
   casa-animal.jpg      A casa · 02 O animal inteiro. Ao alto (4:5).
   casa-garrafeira.jpg  A casa · 03 A garrafeira. Ao alto (4:5).
+
+Cofres: ainda não há fotografia. Quando houver, é ela que deve fechar a secção
+do clube (ou ganhar um espaço próprio junto ao nível Cofre).
 
 Regras
 ------
@@ -21,8 +22,8 @@ Regras
   converte cada fotografia para o ecrã de quem a vê.
 - Idealmente menos de 1,5 MB por ficheiro.
 - As três da casa aparecem juntas: enquanto faltar uma, não aparece nenhuma.
-- Se a fotografia mostrar outra coisa, ajusta o texto alternativo (alt="…")
-  da imagem correspondente no index.html.
+- Ao trocar uma fotografia por outra diferente, ajusta o texto alternativo
+  (alt="…") no index.html e o enquadramento em assets/site.css («enquadramento de cada fotografia»).
 
 Enquanto um ficheiro faltar, no site publicado o espaço fecha-se e ninguém dá
 por isso. Para ver os espaços por preencher, abre a página com ?fotos=1 no fim
