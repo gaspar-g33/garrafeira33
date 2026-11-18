@@ -139,7 +139,7 @@ p{margin:0;text-wrap:pretty;}
   .topo__texto{display:flex;justify-content:flex-end;align-items:center;padding:72px 0;}
   .topo__in{width:100%;max-width:calc(var(--wrap) / 2);padding:0 clamp(40px,5vw,84px) 0 var(--gut);}
   .topo__logo{margin:0;width:clamp(270px,25vw,340px);}
-  .lead{text-align:left;margin:44px 0 0;max-width:500px;}
+  .lead{text-align:left;margin:44px 0 0;max-width:500px;font-size:clamp(17px,1.45vw,19px);}
   .topo .btns{justify-content:flex-start;margin-top:40px;}
   .foto--topo{order:0;aspect-ratio:auto;height:100%;}
 }
