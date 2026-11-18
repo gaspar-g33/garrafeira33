@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Imagem de partilha · molde</title>
+<style>
+  /* Molde da imagem de partilha (1200×630). Gera-se com: node ferramentas/partilha.cjs
+     O logótipo fica dentro do quadrado central (630×630), porque o WhatsApp
+     por vezes corta a imagem em quadrado. */
+  html,body{margin:0;}
+  body{width:1200px;height:630px;background:#EAE5D9;display:grid;place-items:center;position:relative;overflow:hidden;}
+  body::before{content:"";position:absolute;inset:30px;border:1px solid #292722;opacity:.55;}
+  body::after{content:"";position:absolute;inset:38px;border:1px solid #292722;opacity:.18;}
+  img{width:478px;height:auto;display:block;}
+  body.icone{width:180px;height:180px;}
+  body.icone::before,body.icone::after{display:none;}
+  body.icone img{width:150px;}
+</style>
+</head>
+<body>
+<img id="logo" src="../site/assets/logo.svg" alt="">
+<script>
+  if (location.hash === '#icone') { document.body.className = 'icone'; document.getElementById('logo').src = '../site/assets/marca.svg'; }
+</script>
+</body>
+</html>

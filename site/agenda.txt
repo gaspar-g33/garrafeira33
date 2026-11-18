@@ -1,0 +1,21 @@
+# ─────────────────────────────────────────────────────────────────────
+#  AGENDA DO GARRAFEIRA 33
+#
+#  Uma linha por data. Os campos separam-se com a barra vertical  |
+#
+#     data | tipo | título | nota (opcional) | link de inscrição (opcional)
+#
+#  · A data escreve-se ano-mês-dia (2026-12-04) ou dia/mês/ano (04/12/2026).
+#  · As datas que já passaram deixam de aparecer sozinhas: não é preciso
+#    apagá-las. A ordem das linhas também não interessa.
+#  · A primeira data por vir leva a etiqueta «A seguir».
+#  · As linhas começadas por # são ignoradas (como estas).
+#
+#  Exemplo com nota e link:
+#  2027-02-12 | Prova com Distribuidora | Nome da prova | 20 lugares | https://exemplo.pt/inscricao
+# ─────────────────────────────────────────────────────────────────────
+
+2026-11-26 | Jantar Vínico | Buçaco
+2026-12-04 | Correio nº 1  | Parcela Única
+2026-12-18 | Correio nº 2  | Borgonha
+2027-01-08 | Correio nº 3  | Borba

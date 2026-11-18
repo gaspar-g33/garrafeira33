@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://garrafeira33.com/sitemap.xml

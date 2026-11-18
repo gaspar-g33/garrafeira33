@@ -1,0 +1,3 @@
+# Garrafeira 33 — o que o Netlify publica é a pasta site/ (não há passo de build).
+[build]
+  publish = "site"
