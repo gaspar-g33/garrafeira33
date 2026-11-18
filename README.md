@@ -8,7 +8,7 @@ Página estática, sem passo de build: o que está na pasta `site/` é o que se 
 ```
 site/                  ← o que vai para o Netlify
   index.html           a página
-  privacidade.html     política de privacidade (RASCUNHO, por rever pelo advogado)
+  privacidade.html     política de privacidade (revista pelo advogado, nov. 2026)
   404.html             página de endereço errado
   agenda.txt           a agenda — edita-se aqui
   fotos/               as fotografias — põem-se aqui (ver fotos/LEIA-ME.txt)

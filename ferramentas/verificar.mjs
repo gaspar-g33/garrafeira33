@@ -100,10 +100,12 @@ for (const e of espacos) {
 }
 for (const f of pasta) if (!/^LEIA-ME\.txt$/.test(f) && !espacos.includes(f.replace(/\.jpg$/, ''))) aviso(`«${f}» está na pasta mas nenhum espaço o usa`);
 
-titulo('Rascunhos');
-if (/class="rascunho"/.test(html['privacidade.html'])) aviso('a política de privacidade ainda está marcada como rascunho (falta a revisão do advogado)');
-const porConfirmar = (html['privacidade.html'].match(/class="rever"/g) || []).length - 1;
-if (porConfirmar > 0) aviso(`política de privacidade: ${porConfirmar} pontos por confirmar`);
+titulo('Política de privacidade');
+const priv = html['privacidade.html'];
+if (/class="rascunho"/.test(priv)) erro('ainda tem o aviso de rascunho');
+const emBranco = [...semTags(priv).matchAll(/\[[^\]]{3,}\]/g)].map((m) => m[0]);
+emBranco.length ? erro(`tem espaços por preencher: ${emBranco.join(' · ')}`) : ok('sem espaços por preencher');
+if (/name="robots" content="noindex"/.test(priv)) aviso('está escondida dos motores de busca (noindex)');
 
 if (process.argv.includes('--rede')) {
   titulo('Ligações para fora');
