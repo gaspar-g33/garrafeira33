@@ -126,11 +126,14 @@ p{margin:0;text-wrap:pretty;}
    Onde fica o motivo quando a fotografia é cortada (horizontal vertical).
    Se trocares um ficheiro por outra fotografia, ajusta aqui a linha correspondente. */
 .foto--topo img{object-position:50% 38%;}
-.foto--faixa img{object-position:68% 69%;}
+.foto--faixa img{object-position:55% 78%;}
 .foto--correio img{object-position:50% 82%;}
 @media(min-width:600px){.foto--correio img{object-position:50% 62%;}}
 @media(min-width:960px){.foto--correio img{object-position:50% 90%;}}
-[data-foto="casa-brasa"] img{object-position:50% 42%;}
+[data-foto="casa-brasa"] img{object-position:50% 30%;}
+[data-foto="casa-animal"] img{object-position:50% 42%;}
+[data-foto="casa-garrafeira"] img{object-position:45% 62%;}
+@media(max-width:800px){[data-foto="casa-brasa"] img{object-position:50% 70%;}}
 
 /* ---------- topo ---------- */
 .topo{display:grid;border-bottom:1px solid var(--linha);}
