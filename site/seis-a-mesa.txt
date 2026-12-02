@@ -1,0 +1,67 @@
+# ─────────────────────────────────────────────────────────────────────
+#  SEIS À MESA — os conjuntos em vigor
+#
+#  Cada conjunto é um bloco que começa na linha «conjunto:».
+#
+#     conjunto: 7                     o número: aparece como «Seis à Mesa · nº 7»
+#     preço: 95                       por pessoa, em euros
+#     estado: disponível              ou: servida
+#     Produtor | Vinho | Colheita     seis linhas, uma por garrafa
+#
+#  · TROCAR UM CONJUNTO: muda o número, o preço e as seis linhas de um bloco.
+#    O botão do WhatsApp passa a levar o número novo sozinho.
+#  · VENDIDO: muda «disponível» para «servida». O cartão fica à vista, sem
+#    botão, com a etiqueta «Servida». Quando entrar outro, apaga o bloco.
+#  · FOTOGRAFIA: guarda-a em fotos/ com o número do conjunto: fotos/seis-7.jpg
+#    (JPG, ao baixo, as seis garrafas alinhadas). Enquanto não existir,
+#    aparece um desenho das seis garrafas.
+#  · SEM COLHEITA: deixa o terceiro campo vazio ou escreve NV.
+#  · EXEMPLO: a linha «exemplo: sim» marca o conjunto como exemplo. Os exemplos
+#    só aparecem nas pré-visualizações, nunca em garrafeira33.com.
+#    Num conjunto verdadeiro, apaga essa linha.
+#  · As linhas começadas por # são ignoradas (como estas).
+# ─────────────────────────────────────────────────────────────────────
+
+conjunto: 1
+exemplo: sim
+preço: 95
+estado: disponível
+Soalheiro | Alvarinho Primeiras Vinhas | 2017
+Anselmo Mendes | Parcela Única | 2016
+Luís Pato | Vinha Barrosa | 2011
+Quinta do Vale Meão | Meandro | 2014
+Herdade do Mouchão | Mouchão | 2010
+Niepoort | Porto Colheita | 1997
+
+conjunto: 2
+exemplo: sim
+preço: 120
+estado: disponível
+Bollinger | Special Cuvée | NV
+Quinta dos Carvalhais | Encruzado | 2015
+Filipa Pato | Nossa Calcário Bical | 2016
+Quinta da Pellada | Tinto | 2011
+Casa Ferreirinha | Quinta da Leda | 2012
+Blandy's | Bual | 1996
+
+conjunto: 3
+exemplo: sim
+preço: 150
+estado: disponível
+Pol Roger | Brut Vintage | 2012
+Domaine Weinbach | Riesling Schlossberg | 2014
+Niepoort | Batuta | 2009
+Quinta do Crasto | Vinha da Ponte | 2010
+Herdade do Mouchão | Tonel 3-4 | 2008
+Taylor's | Porto Vintage | 1994
+
+conjunto: 4
+exemplo: sim
+preço: 180
+estado: disponível
+Bollinger | La Grande Année | 2008
+Anselmo Mendes | Curtimenta | 2014
+Wine & Soul | Pintas | 2011
+Quinta do Vale Meão | Quinta do Vale Meão | 2009
+Casa Ferreirinha | Barca-Velha | 2004
+Graham's | Porto Vintage | 1985

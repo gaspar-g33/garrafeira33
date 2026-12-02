@@ -84,7 +84,7 @@ p{margin:0;text-wrap:pretty;}
 .nav__links a:hover,.nav__links a.aqui{color:var(--burgundy);}
 .nav__links a.aqui::after{transform:scaleX(1);}
 .nav__menu{display:none;font:inherit;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--carvao);background:none;border:0;padding:12px 0 12px 8px;cursor:pointer;}
-@media(max-width:1019px){
+@media(max-width:1179px){
   .nav__in{gap:14px;}
   .nav__menu{display:block;}
   .nav__links{
@@ -234,6 +234,60 @@ p{margin:0;text-wrap:pretty;}
   .data__lado{grid-column:2;grid-row:1;}
   .data__txt{grid-column:1 / -1;}
   .data__lado:empty{display:none;}
+}
+
+/* ---------- seis à mesa ----------
+   Os cartões são desenhados por assets/site.js a partir de seis-a-mesa.txt. */
+.seis__lead{font-size:clamp(17px,1.5vw,19px);}
+.seis__factos{list-style:none;margin:0 0 clamp(32px,4.4vw,52px);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--carvao);border-bottom:1px solid var(--linha);}
+.seis__factos li{padding:20px 22px;font-size:11px;letter-spacing:.2em;line-height:1.7;text-transform:uppercase;font-weight:600;color:var(--oliva);}
+.seis__factos li:first-child{padding-left:0;}
+.seis__factos li + li{border-left:1px solid var(--linha);}
+.seis__lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.6vw,36px);}
+.seis__aviso{grid-column:1 / -1;padding:30px 0;border-bottom:1px solid var(--linha);color:var(--mudo);max-width:none;}
+.seis__aviso a,.seis__nota a{color:var(--burgundy);font-weight:600;white-space:nowrap;}
+.seis__aviso a:hover,.seis__nota a:hover{text-decoration:underline;text-underline-offset:4px;}
+.seis__nota{margin-top:28px;font-size:13.5px;color:var(--mudo);}
+
+.conj{display:flex;flex-direction:column;min-width:0;background:var(--marfim-claro);border:1px solid var(--linha);}
+.conj .conj__foto{display:block;aspect-ratio:16/9;color:var(--oliva);}
+.conj__desenho{position:absolute;left:50%;top:50%;width:min(70%,380px);height:auto;transform:translate(-50%,-50%);opacity:.8;overflow:visible;}
+.conj__foto[data-estado="ok"] .conj__desenho{display:none;}
+.conj .conj__foto[data-estado="espaco"]::before{display:none;}
+.conj .conj__foto[data-estado="espaco"]::after{content:"fotos/" attr(data-foto) ".jpg";inset:auto 0 12px 0;display:block;padding:0;font-size:9.5px;letter-spacing:.16em;line-height:1.4;opacity:.75;}
+.conj__etiqueta{position:absolute;top:14px;left:14px;z-index:2;font-size:10px;letter-spacing:.22em;line-height:1.4;text-transform:uppercase;font-weight:600;padding:6px 10px;background:var(--carvao);color:var(--marfim);}
+.conj__etiqueta--exemplo{left:auto;right:14px;background:var(--marfim);color:var(--oliva);box-shadow:inset 0 0 0 1px var(--oliva);}
+.conj__corpo{display:flex;flex-direction:column;flex:1;min-width:0;padding:clamp(22px,2.6vw,32px);}
+.conj__topo{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;}
+.conj__titulo{display:flex;flex-direction:column;gap:6px;letter-spacing:0;}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.conj__nome{font-size:11px;letter-spacing:.27em;line-height:1.6;text-transform:uppercase;font-weight:600;color:var(--oliva);}
+.conj__num{font-size:clamp(34px,4vw,46px);font-weight:300;line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums;}
+.conj__preco{text-align:right;line-height:1.2;white-space:nowrap;}
+.conj__preco b{display:block;font-size:clamp(26px,2.8vw,32px);font-weight:500;color:var(--burgundy);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;}
+.conj__preco span{font-size:12px;color:var(--mudo);}
+.conj__vinhos{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--carvao);flex:1;}
+.conj__vinhos li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:10px 0;border-bottom:1px solid var(--linha);font-size:14.5px;line-height:1.45;}
+.conj__vinhos b{font-weight:600;}
+.conj__ano{flex:none;font-size:13.5px;color:var(--mudo);font-variant-numeric:lining-nums tabular-nums;}
+.conj__fim{margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;}
+.conj__fim small{font-size:12px;color:var(--mudo);}
+.conj__servida{font-size:13.5px;color:var(--mudo);}
+.conj--servida .conj__foto img{filter:grayscale(1);}
+.conj--servida .conj__foto[data-estado="ok"] img{opacity:.5;}
+.conj--servida .conj__desenho{opacity:.35;}
+.conj--servida .conj__num,.conj--servida .conj__vinhos,.conj--servida .conj__preco b{color:var(--mudo);}
+@media(min-width:861px){
+  /* um conjunto sozinho na última linha ocupa a largura toda, com a fotografia ao lado */
+  .conj:last-child:nth-child(odd){grid-column:1 / -1;flex-direction:row;}
+  .conj:last-child:nth-child(odd) .conj__foto{flex:1 1 50%;aspect-ratio:auto;min-height:340px;}
+  .conj:last-child:nth-child(odd) .conj__corpo{flex:1 1 50%;}
+}
+@media(max-width:860px){
+  .seis__lista{grid-template-columns:minmax(0,1fr);}
+  .seis__factos{grid-template-columns:minmax(0,1fr);}
+  .seis__factos li{padding:14px 0;}
+  .seis__factos li + li{border-left:0;border-top:1px solid var(--linha);}
 }
 
 /* ---------- a casa ---------- */

@@ -11,6 +11,7 @@ site/                  ← o que vai para o Netlify
   privacidade.html     política de privacidade (revista pelo advogado, nov. 2026)
   404.html             página de endereço errado
   agenda.txt           a agenda — edita-se aqui
+  seis-a-mesa.txt      os conjuntos do Seis à Mesa — editam-se aqui
   fotos/               as fotografias — põem-se aqui (ver fotos/LEIA-ME.txt)
   partilha.png         imagem que aparece ao partilhar o link (1200×630)
   assets/              estilos, script e logótipos em vetor
@@ -33,6 +34,26 @@ Abrir `site/agenda.txt`. Uma linha por data, campos separados por `|`:
 
 As datas que já passaram deixam de aparecer sozinhas. Uma linha mal escrita é ignorada
 sem estragar as outras.
+
+## Trocar um conjunto do Seis à Mesa
+
+Abrir `site/seis-a-mesa.txt`. Cada conjunto é um bloco:
+
+```
+conjunto: 7
+preço: 95
+estado: disponível
+Produtor | Vinho | Colheita        (seis linhas, uma por garrafa)
+```
+
+- **Entra um conjunto novo:** muda o número, o preço e as seis linhas de um bloco.
+  O botão «Reservar esta mesa» passa a levar o número novo na mensagem do WhatsApp.
+- **Foi vendido:** muda `disponível` para `servida`. Quando entrar outro, apaga o bloco.
+- **Fotografia:** `site/fotos/seis-7.jpg` (o número do conjunto). Sem ela, aparece um desenho.
+- **Exemplos:** os blocos com `exemplo: sim` só aparecem nas pré-visualizações, nunca em
+  garrafeira33.com. Num conjunto verdadeiro, apaga essa linha.
+- Nesta secção não se escrevem as palavras dos Jantares Vínicos nem os nomes dos níveis
+  do clube; a verificação avisa se aparecerem.
 
 ## Pôr fotografias
 

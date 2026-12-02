@@ -12,6 +12,10 @@ aparece sozinha no sítio dela. Não é preciso mexer no index.html.
   casa-animal.jpg      A casa · 02 O animal inteiro. Ao alto (4:5).
   casa-garrafeira.jpg  A casa · 03 A garrafeira. Ao alto (4:5).
 
+  seis-N.jpg           Seis à Mesa: as seis garrafas alinhadas do conjunto nº N
+                       (seis-7.jpg para o nº 7). Ao baixo (corta-se em 16:9).
+                       Enquanto faltar, aparece um desenho das seis garrafas.
+
 Cofres: ainda não há fotografia. Quando houver, é ela que deve fechar a secção
 do clube (ou ganhar um espaço próprio junto ao nível Cofre).
 

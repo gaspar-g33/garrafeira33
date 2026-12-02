@@ -14,7 +14,7 @@
     });
     menu.addEventListener('click', function (e) { if (e.target.closest('a')) fechar(); });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
-    window.addEventListener('resize', function () { if (window.innerWidth >= 1020) fechar(); });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 1180) fechar(); });
   }
 
   /* ---------- agenda: lê agenda.txt ----------
@@ -90,6 +90,96 @@
         desenhar(lista, lerAgenda(txt));
       }).catch(usarReserva);
     } else usarReserva();
+  }
+
+  /* ---------- seis à mesa: lê seis-a-mesa.txt ----------
+     Um bloco por conjunto, a começar em «conjunto:». Ver as instruções no próprio ficheiro.
+     Os conjuntos marcados «exemplo: sim» só aparecem fora de garrafeira33.com
+     (ou com ?exemplos=1 no fim do endereço; ?exemplos=0 mostra o que o público vê). */
+  var FORMAS = [
+    'M16 4h8v30c0 8 10 10 10 22v66a4 4 0 0 1-4 4h-20a4 4 0 0 1-4-4v-66c0-12 10-14 10-22z',
+    'M17 4h6v22c0 15 12 23 12 42v54a4 4 0 0 1-4 4h-22a4 4 0 0 1-4-4v-54c0-19 12-27 12-42z',
+    'M16 4h8v20c0 16 13 24 13 44v54a4 4 0 0 1-4 4h-26a4 4 0 0 1-4-4v-54c0-20 13-28 13-44z'
+  ];
+  function desenhoGarrafas(semente) {
+    var p = '';
+    for (var i = 0; i < 6; i++) p += '<path transform="translate(' + (i * 54 + 11) + ' 0)" d="' + FORMAS[(semente + i * (1 + semente % 2)) % 3] + '"/>';
+    return '<svg class="conj__desenho" viewBox="0 0 332 140" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      p + '<path d="M0 134h332"/></svg>';
+  }
+  function semAcentos(t) { return t.normalize ? t.normalize('NFD').replace(/[̀-ͯ]/g, '') : t; }
+  function lerSeis(texto) {
+    var conjuntos = [], c = null;
+    texto.replace(/^﻿/, '').split(/\r?\n/).forEach(function (linha) {
+      linha = linha.trim();
+      if (!linha || linha.charAt(0) === '#') return;
+      if (linha.indexOf('|') >= 0) {
+        if (!c) return;
+        var p = linha.split('|').map(function (x) { return x.trim(); });
+        if (p[0] || p[1]) c.vinhos.push({ produtor: p[0], vinho: p[1] || '', ano: p[2] || '' });
+        return;
+      }
+      var m = /^([^:]+):\s*(.*)$/.exec(linha); if (!m) return;
+      var chave = semAcentos(m[1]).trim().toLowerCase(), valor = m[2].trim();
+      if (chave === 'conjunto') { c = { n: valor.replace(/^n\s*[ºo.]\s*/i, ''), preco: '', servida: false, exemplo: false, vinhos: [] }; conjuntos.push(c); return; }
+      if (!c) return;
+      if (chave === 'preco') c.preco = valor.replace(/[^\d.,]/g, '');
+      else if (chave === 'estado') c.servida = /servid/i.test(valor);
+      else if (chave === 'exemplo') c.exemplo = /^(s|x|1)/i.test(valor);
+    });
+    return conjuntos.filter(function (x) { return x.n && x.vinhos.length; });
+  }
+  function cartao(c, whatsapp) {
+    var a = el('article', 'conj' + (c.servida ? ' conj--servida' : ''));
+    var nomeFoto = 'seis-' + c.n.replace(/[^0-9A-Za-z_-]/g, '');
+    var f = el('figure', 'foto conj__foto'); f.setAttribute('data-foto', nomeFoto);
+    f.innerHTML = desenhoGarrafas(parseInt(c.n, 10) || 0);
+    var img = d.createElement('img'), cdn = '/.netlify/images?url=/fotos/' + nomeFoto + '.jpg&q=72&w=';
+    img.alt = 'As seis garrafas do Seis à Mesa nº ' + c.n; img.loading = 'lazy'; img.decoding = 'async';
+    img.sizes = '(min-width:861px) 46vw, 100vw';
+    img.srcset = cdn + '560 560w, ' + cdn + '840 840w, ' + cdn + '1100 1100w, ' + cdn + '1600 1600w';
+    img.src = cdn + '1100';
+    f.appendChild(img);
+    if (c.servida) f.appendChild(el('span', 'conj__etiqueta', 'Servida'));
+    if (c.exemplo) f.appendChild(el('span', 'conj__etiqueta conj__etiqueta--exemplo', 'Exemplo'));
+    var corpo = el('div', 'conj__corpo'), topo = el('div', 'conj__topo');
+    var h = el('h3', 'conj__titulo'); h.appendChild(el('span', 'conj__nome', 'Seis à Mesa')); h.appendChild(el('span', 'so-leitor', ' · ')); h.appendChild(el('span', 'conj__num', 'nº ' + c.n));
+    topo.appendChild(h);
+    if (c.preco) { var pr = el('p', 'conj__preco'); pr.appendChild(el('b', '', c.preco + ' €')); pr.appendChild(el('span', '', 'por pessoa')); topo.appendChild(pr); }
+    var ul = el('ul', 'conj__vinhos');
+    c.vinhos.forEach(function (v) {
+      var li = el('li'), nome = el('span');
+      if (v.produtor) nome.appendChild(el('b', '', v.produtor));
+      if (v.vinho && v.vinho !== v.produtor) nome.appendChild(d.createTextNode((v.produtor ? ' ' : '') + v.vinho));
+      li.appendChild(nome); li.appendChild(el('span', 'conj__ano', v.ano || 'NV')); ul.appendChild(li);
+    });
+    var fim = el('div', 'conj__fim');
+    if (c.servida) fim.appendChild(el('p', 'conj__servida', 'Esta mesa já foi servida. Entra outro conjunto no lugar dela.'));
+    else {
+      var b = el('a', 'btn solid', 'Reservar esta mesa');
+      b.href = 'https://wa.me/' + whatsapp + '?text=' + encodeURIComponent('Olá! Quero reservar a mesa do Seis à Mesa nº ' + c.n + '.');
+      b.target = '_blank'; b.rel = 'noopener'; b.setAttribute('aria-label', 'Reservar esta mesa: Seis à Mesa nº ' + c.n + ', pelo WhatsApp');
+      fim.appendChild(b); fim.appendChild(el('small', '', 'Até 8 pessoas · pelo WhatsApp'));
+    }
+    corpo.appendChild(topo); corpo.appendChild(ul); corpo.appendChild(fim);
+    a.appendChild(f); a.appendChild(corpo);
+    return a;
+  }
+  var seis = d.querySelector('[data-seis]');
+  if (seis && window.fetch) {
+    var noSite = /(^|\.)garrafeira33\.com$/.test(location.hostname), qe = /[?&]exemplos=([01])/.exec(location.search);
+    var comExemplos = qe ? qe[1] === '1' : !noSite, whatsapp = seis.getAttribute('data-whatsapp') || '351914339984';
+    fetch('seis-a-mesa.txt', { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.text();
+    }).then(function (txt) {
+      if (/^\s*</.test(txt)) throw new Error('não é o ficheiro dos conjuntos');
+      var todos = lerSeis(txt).filter(function (c) { return comExemplos || !c.exemplo; });
+      var ordem = todos.filter(function (c) { return !c.servida; }).concat(todos.filter(function (c) { return c.servida; }));
+      seis.textContent = '';
+      if (!ordem.length) { seis.appendChild(el('p', 'seis__aviso', 'Os conjuntos estão todos servidos. O próximo está a caminho; os sócios do clube sabem primeiro.')); return; }
+      ordem.forEach(function (c) { seis.appendChild(cartao(c, whatsapp)); });
+    }).catch(function () { /* fica o parágrafo que já está na página */ });
   }
 
   /* ---------- secção ativa na navegação ---------- */

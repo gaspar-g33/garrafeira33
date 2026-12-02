@@ -86,6 +86,52 @@ ler('agenda.txt').split(/\r?\n/).forEach((l, n) => {
 });
 if (!futuras) aviso('não há datas por vir: a agenda mostra «Novas datas em breve.»');
 
+titulo('Seis à Mesa (seis-a-mesa.txt)');
+{
+  const semAc = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const conjuntos = []; let c = null;
+  ler('seis-a-mesa.txt').split(/\r?\n/).forEach((l, i) => {
+    l = l.trim(); if (!l || l.startsWith('#')) return;
+    if (l.includes('|')) { if (!c) return erro(`linha ${i + 1}: garrafa fora de um conjunto`); c.vinhos.push(l.split('|').map((x) => x.trim())); return; }
+    const m = /^([^:]+):\s*(.*)$/.exec(l); if (!m) return erro(`linha ${i + 1} não se percebe: ${l}`);
+    const k = semAc(m[1]).trim().toLowerCase(), v = m[2].trim();
+    if (k === 'conjunto') { c = { n: v.replace(/^n\s*[ºo.]\s*/i, ''), preco: '', estado: 'disponível', exemplo: false, vinhos: [] }; conjuntos.push(c); }
+    else if (!c) erro(`linha ${i + 1}: «${m[1]}» antes do primeiro «conjunto:»`);
+    else if (k === 'preco') c.preco = v;
+    else if (k === 'estado') { c.estado = /servid/i.test(v) ? 'servida' : 'disponível'; if (!/servid|dispon/i.test(v)) aviso(`nº ${c.n}: estado «${v}» não reconhecido (usa disponível ou servida)`); }
+    else if (k === 'exemplo') c.exemplo = /^(s|x|1)/i.test(v);
+    else aviso(`linha ${i + 1}: campo «${m[1]}» não é usado`);
+  });
+  // palavras que não entram nesta secção: as dos Jantares Vínicos e os nomes dos níveis do clube
+  const P = (...p) => p.map((x) => x.join(''));
+  const fora = [[/jantar(es)?\s+v[ií]nicos?/i, 'jantar vínico'], [/\bprovas?\b/i, P(['pro', 'va'])[0]], [/\breservas?\b/i, 'reserva'], [/\bcofres?\b/i, 'cofre'], [new RegExp('\\b' + proibida + 's?\\b', 'i'), proibida], [/sala\s+privada/i, 'sala privada'], [/porta\s+fechada/i, 'porta fechada'], [/\btemas?\b/i, 'tema'], [/\b\d{1,2}\s+de\s+(janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\b|\b\d{1,2}\/\d{1,2}(\/\d{2,4})?\b/i, 'uma data']];
+  const seccao = semTags((index.match(/<section id="seis-a-mesa"[\s\S]*?<\/section>/) || [''])[0]);
+  const codigo = (ler('assets/site.js').match(/seis à mesa: lê[\s\S]*?secção ativa na navegação/) || [''])[0].replace(/\/\*[\s\S]*?\*\//g, '');
+  const frases = [...codigo.matchAll(/'((?:[^'\\]|\\.)*)'/g)].map((m) => m[1]).filter((t) => /[a-zà-ú]{3,} [a-zà-ú]/i.test(t)).join(' · ');
+  if (!seccao) erro('a secção #seis-a-mesa não está no index.html');
+  const achadas = fora.filter(([re]) => re.test(seccao) || re.test(frases)).map(([, nome]) => nome);
+  achadas.length ? erro(`o texto da secção tem palavras que não pode ter: ${achadas.join(', ')}`) : ok('texto da secção sem palavras dos Jantares Vínicos nem dos níveis do clube');
+  /«Reservar esta mesa»|'Reservar esta mesa'/.test(codigo) ? ok('botão «Reservar esta mesa»') : erro('falta o botão «Reservar esta mesa»');
+  const tel = (index.match(/data-whatsapp="(\d+)"/) || [])[1];
+  tel === '351914339984' ? ok('WhatsApp 914 339 984') : erro(`número de WhatsApp inesperado: ${tel}`);
+  const vistos = new Set();
+  for (const x of conjuntos) {
+    const probs = [];
+    if (!x.n) probs.push('sem número'); else if (vistos.has(x.n)) probs.push('número repetido'); vistos.add(x.n);
+    if (x.vinhos.length !== 6) probs.push(`tem ${x.vinhos.length} garrafas em vez de 6`);
+    if (x.vinhos.some((v) => !v[0] || !v[1])) probs.push('há uma linha sem produtor ou sem vinho');
+    if (!/^\d+([.,]\d+)?(\s*€)?$/.test(x.preco)) probs.push(x.preco ? `preço «${x.preco}» não é um número` : 'sem preço');
+    const foto = existe(`fotos/seis-${x.n}.jpg`);
+    probs.length ? erro(`nº ${x.n}: ${probs.join('; ')}`) : console.log(`  ✓ nº ${x.n} · ${x.preco} € por pessoa · ${x.estado}${x.exemplo ? ' · EXEMPLO' : ''}${foto ? '' : ' · sem fotografia (aparece o desenho)'}`);
+    for (const v of x.vinhos) for (const [re, nome] of fora.slice(0, 5)) if (re.test(v.join(' '))) aviso(`nº ${x.n}: «${v.slice(0, 2).join(' ')}» tem a palavra «${nome}». Se for o nome do vinho, está certo`);
+  }
+  const reais = conjuntos.filter((x) => !x.exemplo), emVigor = reais.filter((x) => x.estado === 'disponível').length;
+  const exemplos = conjuntos.length - reais.length;
+  if (exemplos) aviso(`${exemplos} conjuntos são exemplos: não aparecem em garrafeira33.com`);
+  if (!reais.length) aviso('sem conjuntos verdadeiros: em garrafeira33.com a secção diz que estão todos servidos');
+  else if (emVigor < 4 || emVigor > 5) aviso(`${emVigor} conjuntos verdadeiros em vigor (o habitual são 4 a 5)`);
+}
+
 titulo('Fotografias (site/fotos)');
 const espacos = [...index.matchAll(/<figure[^>]*data-foto="([^"]+)"/g)].map((m) => m[1]);
 const pasta = fs.readdirSync(path.join(site, 'fotos'));
@@ -98,7 +144,7 @@ for (const e of espacos) {
     aviso(`falta ${e}.jpg` + (parecido ? `  (existe «${parecido}»: o nome tem de ser exatamente ${e}.jpg)` : ''));
   }
 }
-for (const f of pasta) if (!/^LEIA-ME\.txt$/.test(f) && !espacos.includes(f.replace(/\.jpg$/, ''))) aviso(`«${f}» está na pasta mas nenhum espaço o usa`);
+for (const f of pasta) if (!/^LEIA-ME\.txt$/.test(f) && !/^seis-[\w-]+\.jpg$/.test(f) && !espacos.includes(f.replace(/\.jpg$/, ''))) aviso(`«${f}» está na pasta mas nenhum espaço o usa`);
 
 titulo('Política de privacidade');
 const priv = html['privacidade.html'];
