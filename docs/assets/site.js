@@ -134,11 +134,9 @@
     var nomeFoto = 'seis-' + c.n.replace(/[^0-9A-Za-z_-]/g, '');
     var f = el('figure', 'foto conj__foto'); f.setAttribute('data-foto', nomeFoto);
     f.innerHTML = desenhoGarrafas(parseInt(c.n, 10) || 0);
-    var img = d.createElement('img'), cdn = '/.netlify/images?url=/fotos/' + nomeFoto + '.jpg&q=72&w=';
+    var img = d.createElement('img');
     img.alt = 'As seis garrafas do Seis à Mesa nº ' + c.n; img.loading = 'lazy'; img.decoding = 'async';
-    img.sizes = '(min-width:861px) 46vw, 100vw';
-    img.srcset = cdn + '560 560w, ' + cdn + '840 840w, ' + cdn + '1100 1100w, ' + cdn + '1600 1600w';
-    img.src = cdn + '1100';
+    img.src = 'fotos/' + nomeFoto + '.jpg';
     f.appendChild(img);
     if (c.servida) f.appendChild(el('span', 'conj__etiqueta', 'Servida'));
     if (c.exemplo) f.appendChild(el('span', 'conj__etiqueta conj__etiqueta--exemplo', 'Exemplo'));

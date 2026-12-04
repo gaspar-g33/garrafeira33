@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const site = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'site');
+const site = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'docs');
 const ler = (f) => fs.readFileSync(path.join(site, f), 'utf8');
 const existe = (f) => fs.existsSync(path.join(site, f));
 let erros = 0, avisos = 0;
@@ -37,12 +37,13 @@ fontes.every((f) => /^"Montserrat"(,Arial,sans-serif)?$|^inherit$/.test(f)) ? ok
 /https?:\/\/(?!garrafeira33\.com)[^"' )]+\.(css|js|woff2?)/.test(Object.values(html).join('')) ? erro('há ficheiros carregados de outros sites') : ok('nada é carregado de outros sites');
 
 titulo('Ligações e ficheiros');
+if (/\/\.netlify\//.test(Object.values(html).join('') + ler('assets/site.js'))) erro('há endereços /.netlify/ no site: no GitHub Pages não existem');
 for (const p of paginas) {
   const h = html[p];
   const ids = new Set([...h.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
   for (const m of h.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
     const u = m[1].replace(/&amp;/g, '&');
-    if (/^(https?:|mailto:|tel:|data:)/.test(u) || u.startsWith('/.netlify/')) continue;
+    if (/^(https?:|mailto:|tel:|data:)/.test(u)) continue;
     if (u.startsWith('#')) { if (!ids.has(u.slice(1))) erro(`${p}: âncora ${u} não existe`); continue; }
     const [caminho, ancora] = u.split('#');
     const f = caminho.replace(/\?.*$/, '').replace(/^\.?\//, '') || 'index.html';
@@ -132,13 +133,13 @@ titulo('Seis à Mesa (seis-a-mesa.txt)');
   else if (emVigor < 4 || emVigor > 5) aviso(`${emVigor} conjuntos verdadeiros em vigor (o habitual são 4 a 5)`);
 }
 
-titulo('Fotografias (site/fotos)');
+titulo('Fotografias (docs/fotos)');
 const espacos = [...index.matchAll(/<figure[^>]*data-foto="([^"]+)"/g)].map((m) => m[1]);
 const pasta = fs.readdirSync(path.join(site, 'fotos'));
 for (const e of espacos) {
   if (pasta.includes(e + '.jpg')) {
     const mb = fs.statSync(path.join(site, 'fotos', e + '.jpg')).size / 1048576;
-    mb > 1.5 ? aviso(`${e}.jpg tem ${mb.toFixed(1)} MB: convém exportar mais leve (lado maior até 2400 px)`) : ok(`${e}.jpg`);
+    mb > 0.6 ? aviso(`${e}.jpg tem ${mb.toFixed(1)} MB: o GitHub Pages serve a fotografia tal como está, convém exportar com menos de 600 KB (lado maior até 2000 px)`) : ok(`${e}.jpg · ${Math.round(mb * 1024)} KB`);
   } else {
     const parecido = pasta.find((f) => f.toLowerCase().replace(/\.(jpe?g|png|webp|heic)$/i, '') === e);
     aviso(`falta ${e}.jpg` + (parecido ? `  (existe «${parecido}»: o nome tem de ser exatamente ${e}.jpg)` : ''));

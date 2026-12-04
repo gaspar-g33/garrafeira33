@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Só carrega o que está no próprio site: nada de outros servidores. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Garrafeira 33 · O clube de vinhos da Garagem 33</title>
 <meta name="description" content="Garrafeira 33 — o clube de vinhos da Garagem 33, em Soutelo, Vila Verde. Três níveis, um ano de sócio que começa em outubro, e uma garrafa de boas-vindas para quem entra.">
 <link rel="canonical" href="https://garrafeira33.com/">
@@ -30,12 +32,11 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 
 <script>
-/* Fotografias: cada figura com o atributo data-foto procura fotos/[nome].jpg.
-   1.º tenta a versão otimizada pelo Netlify, 2.º o ficheiro tal como está.
-   Se não existir: no site publicado o espaço fecha-se; fora dele (ou com ?fotos=1)
+/* Fotografias: cada figura com o atributo data-foto mostra fotos/[nome].jpg.
+   Se o ficheiro não existir: no site publicado o espaço fecha-se; fora dele (ou com ?fotos=1)
    mostra o espaço e o nome do ficheiro em falta. ?fotos=0 mostra o que o público vê. */
 (function(){
   var d=document,h=d.documentElement;h.classList.add('js');
@@ -43,13 +44,7 @@
   var q=/[?&]fotos=([01])/.exec(location.search);
   var espacos=q?q[1]==='1':!publicado;
   function fig(e){var i=e.target;return i&&i.tagName==='IMG'&&i.closest?i.closest('[data-foto]'):null;}
-  d.addEventListener('error',function(e){
-    var f=fig(e);if(!f)return;var i=e.target;
-    if(!i.getAttribute('data-original')){
-      i.setAttribute('data-original','1');i.removeAttribute('srcset');i.removeAttribute('sizes');
-      i.src='fotos/'+f.getAttribute('data-foto')+'.jpg';
-    }else{f.setAttribute('data-estado',espacos?'espaco':'vazia');}
-  },true);
+  d.addEventListener('error',function(e){var f=fig(e);if(f)f.setAttribute('data-estado',espacos?'espaco':'vazia');},true);
   d.addEventListener('load',function(e){var f=fig(e);if(f)f.setAttribute('data-estado','ok');},true);
 })();
 </script>
@@ -91,9 +86,7 @@
     </div>
   </div>
   <figure class="foto foto--topo" data-foto="topo" data-nota="ao alto · motivo ao centro · 2000 px">
-    <img src="/.netlify/images?url=/fotos/topo.jpg&amp;w=1280&amp;q=72"
-         srcset="/.netlify/images?url=/fotos/topo.jpg&amp;w=640&amp;q=72 640w, /.netlify/images?url=/fotos/topo.jpg&amp;w=960&amp;q=72 960w, /.netlify/images?url=/fotos/topo.jpg&amp;w=1280&amp;q=72 1280w, /.netlify/images?url=/fotos/topo.jpg&amp;w=1920&amp;q=72 1920w"
-         sizes="(min-width:960px) 50vw, 100vw" alt="À luz das velas, de copo de vinho branco na mão, na Garagem 33" fetchpriority="high" decoding="async">
+    <img src="fotos/topo.jpg" alt="À luz das velas, de copo de vinho branco na mão, na Garagem 33" fetchpriority="high" decoding="async">
   </figure>
 </header>
 
@@ -157,9 +150,7 @@
   </div>
 
   <figure class="foto foto--faixa" data-foto="jantar" data-nota="ao baixo, bem larga · 2400 px">
-    <img src="/.netlify/images?url=/fotos/jantar.jpg&amp;w=1600&amp;q=72"
-         srcset="/.netlify/images?url=/fotos/jantar.jpg&amp;w=720&amp;q=72 720w, /.netlify/images?url=/fotos/jantar.jpg&amp;w=1200&amp;q=72 1200w, /.netlify/images?url=/fotos/jantar.jpg&amp;w=1600&amp;q=72 1600w, /.netlify/images?url=/fotos/jantar.jpg&amp;w=2400&amp;q=72 2400w"
-         sizes="100vw" alt="Jantar vínico na Garagem 33: mesa comprida à luz das velas, com os vinhos a serem apresentados" loading="lazy" decoding="async">
+    <img src="fotos/jantar.jpg" alt="Jantar vínico na Garagem 33: mesa comprida à luz das velas, com os vinhos a serem apresentados" loading="lazy" decoding="async">
     <figcaption><div class="wrap">Jantar vínico, à mesa comprida.</div></figcaption>
   </figure>
 </section>
@@ -175,9 +166,7 @@
       <p class="quote">Duas vezes por mês, à sexta, uma carta sobre uma casta ou uma região — e as garrafas que a explicam ficam na sala, a copo, durante treze dias.</p>
     </div>
     <figure class="foto foto--correio rv" data-foto="correio" data-nota="ao alto · 1600 px">
-      <img src="/.netlify/images?url=/fotos/correio.jpg&amp;w=960&amp;q=72"
-           srcset="/.netlify/images?url=/fotos/correio.jpg&amp;w=640&amp;q=72 640w, /.netlify/images?url=/fotos/correio.jpg&amp;w=960&amp;q=72 960w, /.netlify/images?url=/fotos/correio.jpg&amp;w=1400&amp;q=72 1400w"
-           sizes="(min-width:960px) 40vw, 100vw" alt="Dois copos de vinho branco comparados à luz, com o lume da grelha ao fundo" loading="lazy" decoding="async">
+      <img src="fotos/correio.jpg" alt="Dois copos de vinho branco comparados à luz, com o lume da grelha ao fundo" loading="lazy" decoding="async">
     </figure>
   </div>
 </section>
@@ -251,9 +240,7 @@
     <div class="pilares">
       <div class="pilar rv">
         <figure class="foto" data-foto="casa-brasa" data-nota="ao alto · 1200 px">
-          <img src="/.netlify/images?url=/fotos/casa-brasa.jpg&amp;w=800&amp;q=72"
-               srcset="/.netlify/images?url=/fotos/casa-brasa.jpg&amp;w=480&amp;q=72 480w, /.netlify/images?url=/fotos/casa-brasa.jpg&amp;w=800&amp;q=72 800w, /.netlify/images?url=/fotos/casa-brasa.jpg&amp;w=1200&amp;q=72 1200w"
-               sizes="(min-width:801px) 30vw, 100vw" alt="Labareda alta a sair de uma frigideira de ferro, sobre a grelha" loading="lazy" decoding="async">
+          <img src="fotos/casa-brasa.jpg" alt="Labareda alta a sair de uma frigideira de ferro, sobre a grelha" loading="lazy" decoding="async">
         </figure>
         <span class="k">01 · A brasa</span>
         <h3>Lume de lenha</h3>
@@ -261,9 +248,7 @@
       </div>
       <div class="pilar rv">
         <figure class="foto" data-foto="casa-animal" data-nota="ao alto · 1200 px">
-          <img src="/.netlify/images?url=/fotos/casa-animal.jpg&amp;w=800&amp;q=72"
-               srcset="/.netlify/images?url=/fotos/casa-animal.jpg&amp;w=480&amp;q=72 480w, /.netlify/images?url=/fotos/casa-animal.jpg&amp;w=800&amp;q=72 800w, /.netlify/images?url=/fotos/casa-animal.jpg&amp;w=1200&amp;q=72 1200w"
-               sizes="(min-width:801px) 30vw, 100vw" alt="Costeleta com sal grosso a entrar na grelha" loading="lazy" decoding="async">
+          <img src="fotos/casa-animal.jpg" alt="Costeleta com sal grosso a entrar na grelha" loading="lazy" decoding="async">
         </figure>
         <span class="k">02 · O animal inteiro</span>
         <h3>Raças da terra</h3>
@@ -271,9 +256,7 @@
       </div>
       <div class="pilar rv">
         <figure class="foto" data-foto="casa-garrafeira" data-nota="ao alto · 1200 px">
-          <img src="/.netlify/images?url=/fotos/casa-garrafeira.jpg&amp;w=800&amp;q=72"
-               srcset="/.netlify/images?url=/fotos/casa-garrafeira.jpg&amp;w=480&amp;q=72 480w, /.netlify/images?url=/fotos/casa-garrafeira.jpg&amp;w=800&amp;q=72 800w, /.netlify/images?url=/fotos/casa-garrafeira.jpg&amp;w=1200&amp;q=72 1200w"
-               sizes="(min-width:801px) 30vw, 100vw" alt="A montra da garrafeira da Garagem 33: caixas de madeira, garrafas deitadas e peças iluminadas" loading="lazy" decoding="async">
+          <img src="fotos/casa-garrafeira.jpg" alt="A montra da garrafeira da Garagem 33: caixas de madeira, garrafas deitadas e peças iluminadas" loading="lazy" decoding="async">
         </figure>
         <span class="k">03 · A garrafeira</span>
         <h3>Mais de 680 referências</h3>
@@ -369,6 +352,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=3" defer></script>
+<script src="assets/site.js?v=4" defer></script>
 </body>
 </html>

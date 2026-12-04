@@ -22,9 +22,8 @@ do clube (ou ganhar um espaço próprio junto ao nível Cofre).
 Regras
 ------
 - Formato JPG, com a extensão em minúsculas: topo.jpg (não topo.JPG nem topo.jpeg).
-- Lado maior entre 2000 e 2400 px. Não vale a pena mais: o Netlify reduz e
-  converte cada fotografia para o ecrã de quem a vê.
-- Idealmente menos de 1,5 MB por ficheiro.
+- Lado maior até 2000 px e menos de 600 KB por ficheiro. O GitHub Pages serve
+  a fotografia tal como está: uma fotografia pesada chega pesada ao telemóvel.
 - As três da casa aparecem juntas: enquanto faltar uma, não aparece nenhuma.
 - Ao trocar uma fotografia por outra diferente, ajusta o texto alternativo
   (alt="…") no index.html e o enquadramento em assets/site.css («enquadramento de cada fotografia»).

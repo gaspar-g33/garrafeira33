@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Só carrega o que está no próprio site: nada de outros servidores. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
 <title>Política de privacidade · Garrafeira 33</title>
 <meta name="description" content="Como o Garrafeira 33, o clube de vinhos da Garagem 33, trata os dados pessoais de quem visita o site e de quem é sócio.">
 <meta name="theme-color" content="#EAE5D9">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 </head>
 <body>
 
@@ -40,7 +42,7 @@
         <li>não tem formulários;</li>
         <li>não carrega conteúdos de outros sites: os tipos de letra e as imagens estão alojados no próprio site.</li>
       </ul>
-      <p>O site está alojado na Netlify. Como qualquer serviço de alojamento, a Netlify regista dados técnicos de cada acesso (endereço IP, data e hora, página pedida, tipo de navegador) para manter o serviço a funcionar e em segurança. Não usamos esses registos para identificar quem nos visita.</p>
+      <p>O site está alojado no GitHub Pages, um serviço da GitHub, Inc. Como qualquer serviço de alojamento, a GitHub regista dados técnicos de cada acesso (endereço IP, data e hora, página pedida, tipo de navegador) para manter o serviço a funcionar e em segurança. Não usamos esses registos para identificar quem nos visita.</p>
       <p>As ligações para a matrícula, o regulamento, as reservas, o WhatsApp, o Google Maps e o Instagram levam a serviços de outras entidades, com políticas de privacidade próprias.</p>
 
       <h2>3 · Quando é o próprio a dar-nos os dados</h2>
@@ -95,7 +97,7 @@
       <h2>5 · Com quem partilhamos</h2>
       <p>Não vendemos nem cedemos dados pessoais. Recorremos a prestadores de serviços que os tratam por nossa conta e segundo as nossas instruções:</p>
       <ul>
-        <li>Netlify, para o alojamento do site;</li>
+        <li>GitHub, para o alojamento do site;</li>
         <li>Notion, para o formulário de matrícula e o regulamento;</li>
         <li>um serviço de envio de email, para o Correio da Garrafeira;</li>
         <li>Google, para as reservas de mesa;</li>

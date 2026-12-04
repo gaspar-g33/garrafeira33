@@ -1,12 +1,13 @@
 # garrafeira33.com
 
 Site do Garrafeira 33, o clube de vinhos da Garagem 33 (Soutelo, Vila Verde).
-Página estática, sem passo de build: o que está na pasta `site/` é o que se publica.
+Página estática, sem passo de build, publicada no GitHub Pages: o que está na pasta
+`docs/` é o que o público vê.
 
 ## O que está onde
 
 ```
-site/                  ← o que vai para o Netlify
+docs/                  ← o que o GitHub Pages publica
   index.html           a página
   privacidade.html     política de privacidade (revista pelo advogado, nov. 2026)
   404.html             página de endereço errado
@@ -16,16 +17,27 @@ site/                  ← o que vai para o Netlify
   partilha.png         imagem que aparece ao partilhar o link (1200×630)
   assets/              estilos, script e logótipos em vetor
   fonts/               Montserrat (alojada no próprio site)
-  _headers             cabeçalhos de segurança do Netlify
+  CNAME                o domínio (garrafeira33.com); é o GitHub que o cria
 ferramentas/
-  verificar.mjs        confere regras, ligações, agenda e fotografias
+  verificar.mjs        confere regras, ligações, agenda, conjuntos e fotografias
   partilha.cjs         volta a gerar partilha.png a partir do logótipo
-netlify.toml           diz ao Netlify que a pasta a publicar é site/
 ```
+
+## Publicar
+
+Publicar é gravar uma alteração no ramo `main`. Um a dois minutos depois está no site.
+
+- **No browser:** em github.com, abrir o ficheiro (por exemplo `docs/seis-a-mesa.txt`),
+  carregar no lápis, alterar, e «Commit changes».
+- **Ficheiros novos** (fotografias): na pasta certa, «Add file → Upload files».
+- **Correu mal?** Em «Commits», abrir a alteração e «Revert».
+
+Não há rascunho: o que se grava fica público. Para alterações maiores, experimentar
+primeiro no computador (ver abaixo).
 
 ## Mudar a agenda
 
-Abrir `site/agenda.txt`. Uma linha por data, campos separados por `|`:
+Abrir `docs/agenda.txt`. Uma linha por data, campos separados por `|`:
 
 ```
 2026-12-04 | Correio nº 1 | Parcela Única
@@ -37,7 +49,7 @@ sem estragar as outras.
 
 ## Trocar um conjunto do Seis à Mesa
 
-Abrir `site/seis-a-mesa.txt`. Cada conjunto é um bloco:
+Abrir `docs/seis-a-mesa.txt`. Cada conjunto é um bloco:
 
 ```
 conjunto: 7
@@ -49,70 +61,39 @@ Produtor | Vinho | Colheita        (seis linhas, uma por garrafa)
 - **Entra um conjunto novo:** muda o número, o preço e as seis linhas de um bloco.
   O botão «Reservar esta mesa» passa a levar o número novo na mensagem do WhatsApp.
 - **Foi vendido:** muda `disponível` para `servida`. Quando entrar outro, apaga o bloco.
-- **Fotografia:** `site/fotos/seis-7.jpg` (o número do conjunto). Sem ela, aparece um desenho.
-- **Exemplos:** os blocos com `exemplo: sim` só aparecem nas pré-visualizações, nunca em
-  garrafeira33.com. Num conjunto verdadeiro, apaga essa linha.
+- **Fotografia:** `docs/fotos/seis-7.jpg` (o número do conjunto). Sem ela, aparece um desenho.
+- **Exemplos:** os blocos com `exemplo: sim` só aparecem fora de garrafeira33.com.
+  Num conjunto verdadeiro, apaga essa linha.
 - Nesta secção não se escrevem as palavras dos Jantares Vínicos nem os nomes dos níveis
   do clube; a verificação avisa se aparecerem.
 
 ## Pôr fotografias
 
-Copiar para `site/fotos/` com estes nomes exatos (JPG, minúsculas, lado maior até 2400 px):
+Copiar para `docs/fotos/` com estes nomes exatos (JPG, minúsculas):
 `topo.jpg`, `jantar.jpg`, `correio.jpg`, `casa-brasa.jpg`, `casa-animal.jpg`, `casa-garrafeira.jpg`.
 Aparecem sozinhas; enquanto faltarem, o espaço fecha-se no site publicado.
-Para ver os espaços por preencher: abrir a página com `?fotos=1` no fim do endereço.
+
+O GitHub Pages serve cada fotografia tal como está, sem a reduzir. Exportar com o lado
+maior até 2000 px e menos de 600 KB.
 
 ## Ver no computador e verificar
 
 ```bash
-python3 -m http.server 8000 --directory site
+python3 -m http.server 8000 --directory docs
 ```
 
 ```bash
 node ferramentas/verificar.mjs --rede
 ```
 
-A verificação confere os preços, o horário, as ligações, a imagem de partilha, a agenda e
-as fotografias em falta. Correr sempre antes de publicar.
-
-## Publicar
-
-O site no Netlify já existe. Há três maneiras, da mais segura para a mais rápida:
-
-1. **Rascunho primeiro (recomendado).** Dá um endereço de pré-visualização sem tocar no site público:
-
-   ```bash
-   npx netlify-cli login
-   ```
-
-   ```bash
-   npx netlify-cli link
-   ```
-
-   ```bash
-   npx netlify-cli deploy --dir=site
-   ```
-
-   Abrir o endereço de rascunho no telemóvel, confirmar, e só depois:
-
-   ```bash
-   npx netlify-cli deploy --dir=site --prod
-   ```
-
-2. **Ligar este repositório ao Netlify** (Site configuration → Build & deploy → Link repository).
-   A partir daí cada `git push` para `main` publica, e cada ramo ganha a sua pré-visualização.
-   O `netlify.toml` já indica a pasta certa.
-
-3. **Arrastar a pasta.** Em app.netlify.com → o site → Deploys, arrastar **a pasta `site`**
-   (só essa, não a pasta do repositório). Publica logo em produção, sem rascunho.
-
-Depois de publicar, testar a pré-visualização de partilha enviando o link a si próprio no
-WhatsApp. O WhatsApp guarda a pré-visualização antiga: para a renovar, enviar
-`https://garrafeira33.com/?v=3`.
+A verificação confere os preços, o horário, as ligações, a imagem de partilha, a agenda,
+os conjuntos do Seis à Mesa e as fotografias. Fora de garrafeira33.com (no computador ou
+no endereço `github.io`) aparecem os conjuntos de exemplo e os espaços de fotografia por
+preencher; juntar `?exemplos=0&fotos=0` ao endereço mostra o que o público vê.
 
 ## Regras da casa (não mexer)
 
 - Cores: marfim `#EAE5D9`, carvão `#292722`, burgundy `#8A302F`, oliva `#62694D`.
-- Só Montserrat. O nome do clube aparece sempre pelo logótipo em vetor (`site/assets/*.svg`).
+- Só Montserrat. O nome do clube aparece sempre pelo logótipo em vetor (`docs/assets/*.svg`).
 - Preços: 100 / 300 / 900 €. A palavra «desconto» não se usa.
 - Os links da matrícula e do regulamento e o horário não se alteram sem ordem expressa.
