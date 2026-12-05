@@ -55,6 +55,14 @@ if (!erros) ok('todas as ligações internas e ficheiros existem');
 const externos = [...new Set(Object.values(html).flatMap((h) => [...h.matchAll(/href="(https?:[^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&'))))].filter((u) => !u.startsWith('https://garrafeira33.com'));
 console.log(`  · ${externos.length} ligações para fora`);
 
+titulo('Endereços curtos');
+for (const [nome, destino] of [['matricula', fixos['link da matrícula']], ['regulamento', fixos['link do regulamento']]]) {
+  const f = `${nome}/index.html`;
+  if (!existe(f)) { erro(`falta garrafeira33.com/${nome} (docs/${f})`); continue; }
+  const h = ler(f), n = h.split(destino).length - 1;
+  n >= 3 && h.includes('http-equiv="refresh"') && h.includes('location.replace') ? ok(`garrafeira33.com/${nome} → ${destino}`) : erro(`garrafeira33.com/${nome} não leva ao destino certo`);
+}
+
 titulo('Pré-visualização de partilha');
 const meta = (n) => (index.match(new RegExp(`<meta (?:property|name)="${n}" content="([^"]*)"`)) || [])[1];
 for (const n of ['og:title', 'og:description', 'og:type', 'og:url', 'og:image', 'og:image:width', 'og:image:height', 'twitter:card', 'twitter:image']) meta(n) ? ok(`${n} = ${meta(n)}`) : erro(`falta ${n}`);

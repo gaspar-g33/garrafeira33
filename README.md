@@ -11,6 +11,8 @@ docs/                  ← o que o GitHub Pages publica
   index.html           a página
   privacidade.html     política de privacidade (revista pelo advogado, nov. 2026)
   404.html             página de endereço errado
+  matricula/           garrafeira33.com/matricula → formulário de matrícula (Notion)
+  regulamento/         garrafeira33.com/regulamento → regulamento (Notion)
   agenda.txt           a agenda — edita-se aqui
   seis-a-mesa.txt      os conjuntos do Seis à Mesa — editam-se aqui
   fotos/               as fotografias — põem-se aqui (ver fotos/LEIA-ME.txt)
